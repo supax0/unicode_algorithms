@@ -1,0 +1,15 @@
+[package]
+name = "unicode_algorithms"
+version = "0.1.2"
+description = "Unicode normalization, segmentation and general category"
+license = "MIT"
+repository = "https://github.com/supax0/unicode_algorithms"
+
+[package.names]
+ar = "خوارزميات_يونيكود"
+
+[dependencies]
+data_encoding = "0.1.2"
+
+[lib]
+path = "src/unicode_algorithms.sn"

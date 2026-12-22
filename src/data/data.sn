@@ -1,0 +1,4 @@
+// The root file of the unicode_algorithms package's data folder: the Arabic spellings of its modules.
+
+module normalization { ar: تطبيع };
+module segmentation { ar: تقطيع };

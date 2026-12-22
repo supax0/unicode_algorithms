@@ -1,0 +1,6 @@
+// The root file of the unicode_algorithms package's algorithms folder: the Arabic spellings of its modules.
+
+module canonical_order { ar: ترتيب_قانوني };
+module hangul { ar: هانغول };
+module normalization_engine { ar: محرك_التطبيع };
+module segmentation_engine { ar: محرك_التقطيع };
