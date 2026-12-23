@@ -4,7 +4,7 @@
 // A class of zero is a starter and cannot be moved across by this algorithm.
 // Equal nonzero classes retain their original order.
 عام عرف رتب_دمج_يونيكود(
-    القيم: &متغير متجه ط32,
+    القيم: &متغير متجه ط32،
     درجات_الدمج: &متغير متجه ط8
 ): منطقي {
     ليكن العدد: طبيعي = الطول(*القيم) مثل طبيعي;

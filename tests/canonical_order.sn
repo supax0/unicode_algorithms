@@ -1,0 +1,17 @@
+import std.debug.assert;
+import unicode_algorithms.algorithms.canonical_order;
+
+@@test
+def combining_marks_are_ordered_by_class(): unit {
+    let scalars: mutable vector u32 = [0x61, 0x0301, 0x0323, 0x0300, 0x62, 0x0323];
+    let classes: mutable vector u8 = [0, 230, 220, 230, 0, 220];
+    assert(رتب_دمج_يونيكود(&mutable scalars, &mutable classes));
+    assert(scalars[0] == 0x61);
+    assert(scalars[1] == 0x0323);
+    assert(scalars[2] == 0x0301);
+    assert(scalars[3] == 0x0300);
+    assert(scalars[4] == 0x62);
+    assert(scalars[5] == 0x0323);
+    let mismatched: mutable vector u8 = [0];
+    assert(!رتب_دمج_يونيكود(&mutable scalars, &mutable mismatched));
+}

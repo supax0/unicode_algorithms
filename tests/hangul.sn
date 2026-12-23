@@ -1,0 +1,32 @@
+import std.debug.assert;
+import unicode_algorithms.algorithms.hangul;
+import std.unicode.scalar;
+
+@@test
+def code_point_range(): unit {
+    assert(is_unicode_code_point(0x10FFFF));
+    assert(!is_unicode_code_point(0x110000));
+}
+
+@@test
+def syllables_decompose(): unit {
+    assert(length(فك_مقطع_هانغول(0xABFF)) == 0);
+    let decomposed: vector u32 = فك_مقطع_هانغول(0xAC01);
+    assert(length(decomposed) == 3);
+    assert(decomposed[0] == 0x1100);
+    assert(decomposed[1] == 0x1161);
+    assert(decomposed[2] == 0x11A8);
+}
+
+@@test
+def syllables_compose(): unit {
+    match ركب_مقطعي_هانغول(0x1100, 0x1161) with
+    | option.none -> { assert(false); }
+    | option.some(value) -> { assert(value == 0xAC00); };
+    match ركب_مقطعي_هانغول(0xAC00, 0x11A8) with
+    | option.none -> { assert(false); }
+    | option.some(value) -> { assert(value == 0xAC01); };
+    match ركب_مقطعي_هانغول(0xAC01, 0x11A8) with
+    | option.some(_) -> { assert(false); }
+    | option.none -> { };
+}
