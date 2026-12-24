@@ -1,0 +1,13 @@
+// Unicode processing: visual_order.
+import std.io.println;
+import std.text.number;
+import unicode_algorithms.bidi;
+
+def main(): int {
+    // عدد 12
+    let chars: vector u32 = [0x639, 0x62F, 0x62F, 0x20, 0x31, 0x32];
+    let levels: vector u8 = bidi_levels(&chars, bidi_base_level(&chars, 0));
+    let order: vector uint = bidi_visual_order(&levels);
+    for one in &order { println(uint_to_text(*one)); }
+    return 0;
+}

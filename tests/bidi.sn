@@ -1,0 +1,62 @@
+import std.debug.assert;
+import unicode_algorithms.bidi;
+
+def same_levels(levels: &vector u8, expected: vector u8): bool {
+    if (length(*levels) != length(expected)) { return false; };
+    for i in 0..length(expected) { if ((*levels)[i] != expected[i]) { return false; }; }
+    return true;
+}
+
+def same_order(levels: vector u8, expected: vector uint): bool {
+    let order: vector uint = bidi_visual_order(&levels);
+    if (length(order) != length(expected)) { return false; };
+    for i in 0..length(expected) { if (order[i] != expected[i]) { return false; }; }
+    return true;
+}
+
+@@test
+def base_level_comes_from_the_first_letter(): unit {
+    assert(bidi_base_level(&[0x31, 0x20, 0x628, 0x61], 0) == 1);
+    assert(bidi_base_level(&[0x28, 0x61, 0x628], 1) == 0);
+    assert(bidi_base_level(&[0x31, 0x21], 1) == 1);
+    // What stands between isolates is passed over.
+    assert(bidi_base_level(&[0x2067, 0x628, 0x2069, 0x61], 1) == 0);
+}
+
+@@test
+def numbers_keep_their_direction_in_arabic(): unit {
+    let levels: vector u8 = bidi_levels(&[0x628, 0x20, 0x31, 0x32, 0x20, 0x628], 1);
+    assert(same_levels(&levels, [1, 1, 2, 2, 1, 1]));
+    assert(same_order(levels, [5, 4, 2, 3, 1, 0]));
+}
+
+@@test
+def brackets_follow_their_contents(): unit {
+    // The example of rule N0 in the annex: a(ب)
+    let levels: vector u8 = bidi_levels(&[0x61, 0x28, 0x628, 0x29], 0);
+    assert(same_levels(&levels, [0, 0, 1, 0]));
+    let nested: vector u8 = bidi_levels(&[0x628, 0x28, 0x61, 0x29], 1);
+    assert(same_levels(&nested, [1, 1, 2, 1]));
+}
+
+@@test
+def spaces_at_the_end_of_a_line_take_the_base_level(): unit {
+    let chars: vector u32 = [0x61, 0x20, 0x628, 0x20];
+    let levels: mutable vector u8 = bidi_levels(&chars, 0);
+    reset_bidi_line_levels(&chars, &mutable levels, 0, 4, 0);
+    assert(same_levels(&levels, [0, 0, 1, 0]));
+}
+
+@@test
+def empty_text(): unit {
+    let none_: vector u32 = [];
+    assert(bidi_base_level(&none_, 1) == 1);
+    assert(length(bidi_levels(&none_, 1)) == 0);
+}
+
+@@test
+def mirrored_characters(): unit {
+    assert(bidi_mirrored(0x28) == 0x29);
+    assert(bidi_mirrored(0xAB) == 0xBB);
+    assert(bidi_mirrored(0x628) == 0x628);
+}

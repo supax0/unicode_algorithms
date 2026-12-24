@@ -1,4 +1,8 @@
 // The root file of the unicode_algorithms package's data folder: the Arabic spellings of its modules.
 
+module bidi { ar: اتجاه };
+module joining { ar: وصل_الحروف };
+module line_break { ar: فواصل_الأسطر };
 module normalization { ar: تطبيع };
+module script { ar: نظام_الكتابة };
 module segmentation { ar: تقطيع };

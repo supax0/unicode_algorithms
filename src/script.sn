@@ -1,0 +1,9 @@
+// The writing system a character belongs to.
+استورد المكتبة.يونيكود.خوارزميات.بحث;
+استورد خوارزميات_يونيكود.بيانات.نظام_الكتابة;
+
+// The four letters of its ISO 15924 code, the first in the highest byte: 0x41726162 is Arab. Characters shared by several
+// are 0x5A797979 (Zyyy), marks that take the one before them 0x5A696E68 (Zinh); 0 is a character without any.
+عام عرف نظام_كتابة_المحرف(القيمة: ط32): ط32 { أرجع قيمة_نطاق_مرتب(&نطاقات_نظام_الكتابة، القيمة، 0); }
+
+عام مرادف unicode_script_of = نظام_كتابة_المحرف;

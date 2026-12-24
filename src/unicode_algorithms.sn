@@ -1,10 +1,14 @@
 // The root file of the unicode_algorithms package: the Arabic spellings of its modules.
 
 module algorithms { ar: خوارزميات };
+module bidi { ar: اتجاه };
 module code_point_text { ar: نص_نقطة };
 module data { ar: بيانات };
 module general_category { ar: الفئة_العامة };
 module grapheme { ar: عناقيد };
+module joining { ar: وصل_الحروف };
+module line_break { ar: فواصل_الأسطر };
 module normalization { ar: تطبيع };
+module script { ar: نظام_الكتابة };
 module sentence_boundary { ar: حدود_الجمل };
 module word_boundary { ar: حدود_الكلمات };

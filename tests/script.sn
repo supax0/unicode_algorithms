@@ -1,0 +1,23 @@
+import std.debug.assert;
+import unicode_algorithms.joining;
+import unicode_algorithms.script;
+
+@@test
+def characters_have_a_script(): unit {
+    // Arab, Latn, Zyyy, Zinh.
+    assert(unicode_script_of(0x628) == 0x41726162);
+    assert(unicode_script_of(0x61) == 0x4C61746E);
+    assert(unicode_script_of(0x20) == 0x5A797979);
+    assert(unicode_script_of(0x64B) == 0x5A696E68);
+    assert(unicode_script_of(0xE000) == 0);
+}
+
+@@test
+def arabic_letters_join(): unit {
+    assert(unicode_joining_type(0x628) == joining_type.dual_joining());
+    assert(unicode_joining_type(0x627) == joining_type.right_joining());
+    assert(unicode_joining_type(0x621) == joining_type.non_joining());
+    assert(unicode_joining_type(0x640) == joining_type.join_causing());
+    assert(unicode_joining_type(0x64E) == joining_type.transparent());
+    assert(unicode_joining_type(0x61) == joining_type.non_joining());
+}

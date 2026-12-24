@@ -1,0 +1,12 @@
+// Unicode processing: line_breaks.
+import std.io.println;
+import std.text.number;
+import unicode_algorithms.line_break;
+
+def main(): int {
+    // السلام عليكم
+    let chars: vector u32 = [0x627, 0x644, 0x633, 0x644, 0x627, 0x645, 0x20, 0x639, 0x644, 0x64A, 0x643, 0x645];
+    let breaks: vector line_break = unicode_line_breaks(&chars);
+    for i in 0..length(breaks) { if (breaks[i] == line_break.allowed()) { println(int_to_text(i + 1)); }; }
+    return 0;
+}

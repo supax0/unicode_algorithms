@@ -1,0 +1,47 @@
+import std.debug.assert;
+import unicode_algorithms.line_break;
+
+// Each number tells what stands after the character at its place: 0 no break, 1 a possible one, 2 a required one.
+def breaks_as(chars: vector u32, expected: vector int): bool {
+    let breaks: vector line_break = unicode_line_breaks(&chars);
+    if (length(breaks) != length(expected)) { return false; };
+    for i in 0..length(expected) {
+        let one: int = match breaks[i] with | line_break.prohibited -> 0 | line_break.allowed -> 1 | line_break.mandatory -> 2;
+        if (one != expected[i]) { return false; };
+    }
+    return true;
+}
+
+@@test
+def words_break_after_their_spaces(): unit {
+    assert(breaks_as([0x628, 0x627, 0x20, 0x20, 0x628], [0, 0, 0, 1, 1]));
+    assert(breaks_as([0x61, 0xA0, 0x62], [0, 0, 1]));
+}
+
+@@test
+def line_ends_are_required(): unit {
+    assert(breaks_as([0x61, 0xD, 0xA, 0x62], [0, 0, 2, 1]));
+    assert(breaks_as([0x61, 0x2028], [0, 2]));
+}
+
+@@test
+def punctuation_stays_with_its_word(): unit {
+    assert(breaks_as([0x628, 0x60C, 0x20, 0x628, 0x61F], [0, 0, 1, 0, 1]));
+    assert(breaks_as([0xAB, 0x628, 0xBB, 0x20, 0x628], [0, 0, 0, 1, 1]));
+    assert(breaks_as([0x28, 0x61, 0x29], [0, 0, 1]));
+}
+
+@@test
+def marks_stay_with_their_letter(): unit { assert(breaks_as([0x628, 0x64E, 0x64B, 0x627], [0, 0, 0, 1])); }
+
+@@test
+def numbers_stay_whole(): unit {
+    assert(breaks_as([0x24, 0x31, 0x2E, 0x35, 0x25], [0, 0, 0, 0, 1]));
+    assert(breaks_as([0x661, 0x66B, 0x662], [0, 0, 1]));
+}
+
+@@test
+def ideographs_break_everywhere(): unit { assert(breaks_as([0x4E00, 0x4E01, 0x3002], [1, 0, 1])); }
+
+@@test
+def flags_stay_in_pairs(): unit { assert(breaks_as([0x1F1F8, 0x1F1E6, 0x1F1F8, 0x1F1E6], [0, 1, 0, 1])); }
